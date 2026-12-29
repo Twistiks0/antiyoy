@@ -12,7 +12,7 @@
   <canvas id="chart" aria-label="Карта провинций"></canvas>
   <header>
     <button id="menu" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button>
-    <div><small>СЕКТОР 01 &nbsp; / &nbsp; 1941</small><strong>Северный пролив</strong></div>
+    <div><small id="round"></small><strong id="player"></strong></div>
     <label aria-label="Качество на карте"><svg viewBox="0 0 24 24"><path d="M2 19V14M9 19V9M16 19V4" stroke-width="4"/></svg></label>
   </header>
   <aside>
@@ -21,16 +21,29 @@
     <button id="minus" aria-label="Отдалить">−</button>
   </aside>
   <footer>
-    <svg viewBox="0 0 32 32"><path d="M6 30V3L15 2L22 5L28 4V19L22 20L15 17L6 18" fill="currentColor"/></svg>
-    <div aria-live="polite"><small id="info"></small><strong id="name"></strong></div>
-    <button id="cancel" aria-label="Сбросить выбор">×</button>
+    <section>
+      <button id="fold"></button>
+      <button id="cancel" aria-label="Сбросить выбор">×</button>
+      <button id="end">Конец хода</button>
+    </section>
+    <article>
+      <div id="info"></div>
+      <div id="shop"></div>
+    </article>
+    <div id="hint" aria-live="polite"></div>
   </footer>
   <dialog>
     <small>СЕВЕРНЫЙ ПРОЛИВ &nbsp; / &nbsp; 1941</small>
-    <h1>Меню</h1>
-    <label>Качество графики</label>
-    <p>Коснись провинции, чтобы увидеть её границы и штаб. Перетащи карту одним пальцем, измени масштаб двумя или колёсиком мыши.</p>
+    <h1>Локальная партия</h1>
+    <p id="goal"></p>
     <button id="back">К карте</button>
+    <button id="save">Сохранить вручную</button>
+    <button id="auto"></button>
+    <button id="manual"></button>
+    <button id="new">Новая партия</button>
+    <p id="message" role="status"></p>
+    <label>Качество графики</label>
+    <p>Выбери свою землю, затем покупку и место. Нажми на отряд и цель. Круг — движение или расчистка, плюс — объединение, ромб — захват. Число в ромбе показывает защиту.</p>
   </dialog>
   <script type="module" src="./main.ts"></script>
 </body>

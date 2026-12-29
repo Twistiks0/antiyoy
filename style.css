@@ -42,3 +42,26 @@ p {color:#cbdbd7; line-height:1.55}
   aside {bottom:12px}
 }
 
+footer {display:block; width:min(490px,96%); font-size:13px; max-height:44dvh; overflow:auto}
+section {display:flex; align-items:center; gap:5px}
+#fold,#end,dialog button,#shop button {font:bold 14px system-ui; width:auto; padding:0 10px}
+#fold {flex:1; text-align:left; justify-content:start}
+#end,#back {background:#efce86; color:#132126}
+#info,#hint:not(:empty) {padding:6px 3px 1px; line-height:1.45}
+#hint {color:#ffe1a1}
+#shop {display:grid; grid-template-columns:repeat(4,1fr); gap:4px}
+#shop button {padding:2px; font-size:12px; margin-top:3px}
+#shop .chosen {background:#efce86; color:#102127}
+#shop .unavailable,button:disabled {opacity:.55}
+dialog button {width:100%; margin-bottom:6px}
+button[hidden] {display:none}
+dialog p {font-size:14px; margin:10px 0}
+h1 {font-size:22px}
+#auto {color:#a7e4ff}
+aside {bottom:auto; top:calc(84px + env(safe-area-inset-top))}
+@media(max-width:700px) and (min-height:541px) {
+  aside {flex-direction:row; top:calc(78px + env(safe-area-inset-top))}
+}
+@media(max-height:540px) {
+  footer {width:min(410px,70%); max-height:48dvh}
+}

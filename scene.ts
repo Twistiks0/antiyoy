@@ -1,15 +1,15 @@
 import * as T from 'three'
-import { provinces, type Hex } from './rules.ts'
+import { unit, type Hex } from './rules.ts'
 
 const rows = [
   '...aa....',
-  '.aaaa..b.',
   '.aaaa.bbb',
-  'aaa..bbb.',
-  '..n..bbbb',
-  '.nnn..bb.',
+  '.aaaa.bbb',
+  'aaaaab...',
+  '..n.nbbb.',
+  '.nnnn.b..',
   '.nnna....',
-  '..aaa.aa.',
+  '..aaanaa.',
   '...aa....',
 ]
 export const map = rows.flatMap((row,i) => [...row].map((c,j): Hex => ({
@@ -17,7 +17,9 @@ export const map = rows.flatMap((row,i) => [...row].map((c,j): Hex => ({
   terrain:c === '.' ? 'water' : 'land',
   ownerId:c === 'a' || c === 'b' ? c : null,
 })))
-export const groups = provinces(map)
+map[25].treasury = 50
+map[24].object = map[41].object = 'pillbox'
+for (const i of [3,20,47,58,66]) map[i].object = 'tree'
 export const x = (h: Hex) => Math.sqrt(3)*(h.q+h.r/2)
 export const z = (h: Hex) => 1.5*h.r
 export const color = (h: Hex) => h.ownerId === 'a' ? '#47cbff' : '#ff7358'
@@ -66,44 +68,82 @@ export function createScene(canvas: HTMLCanvasElement) {
   roof.rotateX(Math.PI/2)
   const levels = [new T.Group(),new T.Group(),new T.Group()]
   scene.add(...levels)
-  let seed = 41
-  const random = () => (seed = seed*16807%2147483647)/2147483647
-
-  for (const h of map) {
-    if (h.terrain === 'water') continue
-    function add(shape:T.BufferGeometry, tint:string, dx:number,y:number,dz:number,
-      w=1,height=1,d=1,level=0) {
-      const material = (shape === turf ? soil : plain).clone()
-      material.color.set(tint)
-      const mesh = new T.Mesh(shape,material)
-      mesh.position.set(x(h)+dx,y,z(h)+dz)
-      mesh.scale.set(w,height,d)
-      mesh.castShadow = shape !== turf
-      mesh.receiveShadow = true
-      levels[level].add(mesh)
-      return mesh
+  function update(map:Hex[]) {
+    for (const g of levels) {
+      for (const child of g.children) (child as T.Mesh<T.BufferGeometry,T.Material>).material.dispose()
+      g.clear()
     }
-    add(shallows,'#398889',0,-.37,0)
-    add(rock,'#ae906b',0,-.23,0)
-    add(turf,random()>.5?'#b4bd82':'#c6c48c',0,-.03,0)
-    if (groups.some(p => p.capital === h)) {
-      add(box,'#6d6653',0,.055,0,1.05,.11,.84)
-      add(box,'#eee0bc',0,.29,0,.8,.42,.6)
-      add(roof,'#743e2d',0,.53,0,.54,.73,.24)
-      add(box,'#362f29',0,.24,.31,.16,.28,.03)
-      add(box,'#383835',-.36,.68,0,.035,1.32,.035)
-      add(box,color(h),-.1,1.18,0,.53,.31,.04)
-      for (const dx of [-.26,.26]) add(box,'#253139',dx,.32,.31,.12,.14,.03,1)
-      add(box,'#94826c',.23,.67,-.1,.1,.38,.12,2)
-    } else {
-      const angle = random()*6.28
-      for (let i=0;i<6;i++) {
-        const radius = .22+random()*.42
-        const dx = radius*Math.cos(angle+i*2.4), dz = radius*Math.sin(angle+i*2.4)
-        const height = .28+random()*.38
-        const level = i<2 ? 0 : i<4 ? 1 : 2
-        add(pine,i%3 ? '#345539':'#577044',dx,height*.51,dz,.16,height,.16,level)
-        if (i<3) add(pine,'#426645',dx,height*.85,dz,.115,height*.66,.115,2)
+    let seed = 41
+    const random = () => (seed = seed*16807%2147483647)/2147483647
+
+    for (const h of map) {
+      if (h.terrain === 'water') continue
+      function add(shape:T.BufferGeometry, tint:string, dx:number,y:number,dz:number,
+        w=1,height=1,d=1,level=0) {
+        const material = (shape === turf ? soil : plain).clone()
+        material.color.set(tint)
+        const mesh = new T.Mesh(shape,material)
+        mesh.position.set(x(h)+dx,y,z(h)+dz)
+        mesh.scale.set(w,height,d)
+        mesh.castShadow = shape !== turf
+        mesh.receiveShadow = true
+        levels[level].add(mesh)
+        return mesh
+      }
+      add(shallows,'#398889',0,-.37,0)
+      add(rock,'#ae906b',0,-.23,0)
+      add(turf,random()>.5?'#b4bd82':'#c6c48c',0,-.03,0)
+      if (h.treasury!==undefined && !h.object) {
+        add(box,'#6d6653',0,.055,0,1.05,.11,.84)
+        add(box,'#eee0bc',0,.29,0,.8,.42,.6)
+        add(roof,'#743e2d',0,.53,0,.54,.73,.24)
+        add(box,'#362f29',0,.24,.31,.16,.28,.03)
+        add(box,'#383835',-.36,.68,0,.035,1.32,.035)
+        add(box,color(h),-.1,1.18,0,.53,.31,.04)
+        for (const dx of [-.26,.26]) add(box,'#253139',dx,.32,.31,.12,.14,.03,1)
+        add(box,'#94826c',.23,.67,-.1,.1,.38,.12,2)
+      } else if (h.object==='factory') {
+        add(box,'#a55b39',0,.28,0,1,.56,.68)
+        for (const dx of [-.3,.28]) {
+          add(box,'#544642',dx,.63,-.16,.19,1.26,.19)
+          add(box,'#e1c495',dx,1.1,-.16,.2,.14,.2,1)
+          add(box,'#282d30',dx,.26,.35,.32,.28,.03)
+        }
+      } else if (h.object==='pillbox' || h.object==='bunker') {
+        const size = h.object==='bunker' ? 1.3 : .94
+        add(box,'#585952',0,.23,0,size,.46,.74)
+        add(box,'#afa996',0,.49,0,size+.08,.16,.84)
+        add(box,'#222322',0,.3,.38,size*.65,.12,.04)
+        if (size>1) add(box,'#292f34',0,.3,.58,.1,.1,.52)
+      } else if (unit(h)) {
+        const power = unit(h)!.strength
+        if (power===1) {
+          for (const dx of [-.19,.19]) {
+            add(box,'#424d34',dx,.31,0,.24,.62,.22)
+            add(box,'#c6a381',dx,.69,0,.19,.19,.19)
+            add(box,'#35392e',dx,.8,0,.26,.12,.25)
+            add(box,'#48271a',dx+.13,.45,.12,.045,.85,.05,1)
+          }
+        } else {
+          const w = .52+power*.11
+          for (const dz of [-.31,.31]) add(box,'#282623',0,.14,dz,w,.28,.18)
+          add(box,'#525e42',0,.34,0,w,.28,.66)
+          add(box,power===2?'#aca383':'#394632',-.1,.58,0,.5,.28,.52)
+          if (power>2) add(box,'#34352e',.44,.62,0,.76,power===4 ? .14 : .08,.1)
+          add(box,color(h),0,.35,.34,.22,.11,.03,1)
+        }
+      } else if (h.object && typeof h.object==='object') {
+        for (const dx of [-.35,0,.35]) add(box,'#42362e',dx,.14,dx*.4,.26,.32,.42).rotation.z = dx*2
+      } else if (h.object==='tree') {
+        const angle = random()*6.28
+        for (let i=0;i<6;i++) {
+          const radius = .22+random()*.42
+          const dx = radius*Math.cos(angle+i*2.4), dz = radius*Math.sin(angle+i*2.4)
+          const height = .28+random()*.38
+          const level = i<2 ? 0 : i<4 ? 1 : 2
+          add(pine,i%3 ? '#345539':'#577044',dx,height*.51,dz,.16,height,.16,level)
+          if (i<3) add(pine,'#426645',dx,height*.85,dz,.115,height*.66,.115,2)
+        }
       }
     }
   }
@@ -115,7 +155,5 @@ export function createScene(canvas: HTMLCanvasElement) {
     light.shadow.map = null
     light.shadow.mapSize.setScalar(index===2 ? 2048 : 1024)
   }
-  return {camera, renderer, scene, quality}
+  return {camera, renderer, scene, quality, update}
 }
-
-
