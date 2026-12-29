@@ -1,0 +1,21 @@
+{
+  "name": "antiyoy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --base /antiyoy/",
+    "build": "vite build --base /antiyoy/",
+    "preview": "vite preview --base /antiyoy/ --host 0.0.0.0",
+    "check": "tsc --noEmit && node --test rules.test.ts && npm run build"
+  },
+  "dependencies": {
+    "three": "~0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "~0.180.0",
+    "@webgpu/types": "^0.1.74",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

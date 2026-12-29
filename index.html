@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Северный пролив · 1941</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="world"></canvas>
+  <canvas id="chart" aria-label="Карта провинций"></canvas>
+  <header>
+    <button id="menu" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button>
+    <div><small>СЕКТОР 01 &nbsp; / &nbsp; 1941</small><strong>Северный пролив</strong></div>
+    <label aria-label="Качество на карте"><svg viewBox="0 0 24 24"><path d="M2 19V14M9 19V9M16 19V4" stroke-width="4"/></svg></label>
+  </header>
+  <aside>
+    <button id="plus" aria-label="Приблизить">+</button>
+    <button id="reset" aria-label="Вся карта"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+    <button id="minus" aria-label="Отдалить">−</button>
+  </aside>
+  <footer>
+    <svg viewBox="0 0 32 32"><path d="M6 30V3L15 2L22 5L28 4V19L22 20L15 17L6 18" fill="currentColor"/></svg>
+    <div aria-live="polite"><small id="info"></small><strong id="name"></strong></div>
+    <button id="cancel" aria-label="Сбросить выбор">×</button>
+  </footer>
+  <dialog>
+    <small>СЕВЕРНЫЙ ПРОЛИВ &nbsp; / &nbsp; 1941</small>
+    <h1>Меню</h1>
+    <label>Качество графики</label>
+    <p>Коснись провинции, чтобы увидеть её границы и штаб. Перетащи карту одним пальцем, измени масштаб двумя или колёсиком мыши.</p>
+    <button id="back">К карте</button>
+  </dialog>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

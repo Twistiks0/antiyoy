@@ -1,0 +1,44 @@
+* {box-sizing:border-box}
+body {margin:0; background:#174551; color:#fff9e6; font:16px system-ui,Arial,sans-serif; overflow:hidden; user-select:none; -webkit-user-select:none}
+canvas {position:fixed; inset:0; width:100%; height:100%; touch-action:none}
+#chart {cursor:grab}
+#chart:active {cursor:grabbing}
+header,footer,aside,dialog {
+  background:#102127f5; color:inherit; border:1px solid #ffffff36; border-radius:14px;
+  box-shadow:0 6px 22px #00172155
+}
+header,footer,aside {position:fixed; display:flex; align-items:center; gap:12px; padding:8px}
+header,footer {left:50%; transform:translateX(-50%); width:min(490px,94%); justify-content:space-between}
+header {top:calc(12px + env(safe-area-inset-top))}
+footer {bottom:calc(12px + env(safe-area-inset-bottom)); width:min(350px,94%)}
+footer>svg {margin:0 6px; width:28px; height:30px}
+footer div {flex:1}
+aside {right:max(12px,env(safe-area-inset-right)); bottom:calc(90px + env(safe-area-inset-bottom)); flex-direction:column; gap:0; padding:2px}
+small,strong {display:block}
+small {font:bold 11px monospace; color:#e7c783; letter-spacing:1.6px; margin-bottom:3px}
+strong {font-size:clamp(15px,4.2vw,18px)}
+button,select {background:#ffffff0e; color:inherit; border:none; font:inherit; border-radius:8px; height:44px; cursor:pointer}
+button {width:44px; font-size:26px; display:grid; place-items:center}
+button:hover,select:hover {background:#34464b}
+svg {width:21px; height:21px; stroke:currentColor; stroke-width:2; fill:none}
+label {display:flex; align-items:center; gap:10px; justify-content:space-between}
+header label {gap:0; position:relative}
+header label svg {position:absolute; left:9px; pointer-events:none; color:#efce86; width:16px}
+select {appearance:none; -webkit-appearance:none; background:#26383e; padding:0 10px; font-size:14px}
+header select {padding-left:29px}
+option {color:#132126}
+dialog {width:min(360px,92%); padding:25px}
+dialog::backdrop {background:#05141999}
+p {color:#cbdbd7; line-height:1.55}
+#back {background:#efce86; color:#132126; font:bold 16px system-ui,Arial,sans-serif; width:100%}
+@media(max-width:390px) {
+  header {gap:4px; padding:5px}
+  header label svg {display:none}
+  header select {padding-left:4px}
+  small {letter-spacing:1px}
+}
+@media(max-height:540px) {
+  header,footer {left:10px; transform:none; width:335px}
+  aside {bottom:12px}
+}
+
